@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Đơn Hàng Của Bạn - LUXURY Perfume Boutique</title>
+
+    <link rel="stylesheet" href="css/giao-dien.css?v=3.0">
+    <link rel="stylesheet" href="css/trang-don-hang.css?v=3.0">
+</head>
+
+<body>
+
+    <!-- PHẦN ĐẦU TRANG (HEADER VỚI LOGO Ở CHÍNH GIỮA MENU) -->
+    <header class="dau-trang">
+        
+        <!-- BÊN TRÁI: MENU ĐIỀU HƯỚNG -->
+        <div class="header-left-nav">
+            <nav class="thanh-dieu-huong">
+                <a href="trang-chu.html">Trang Chủ</a>
+                <a href="trang-san-pham.html">Sản Phẩm</a>
+                <a href="trang-don-hang.html" class="active">Đơn Hàng</a>
+            </nav>
+        </div>
+
+        <!-- Ở GIỮA: LOGO HÌNH ẢNH (logo-removebg-preview.png) -->
+        <div class="header-center-logo">
+            <a href="trang-chu.html" class="logo-center-wrap">
+                <img src="logo-removebg-preview.png" alt="LUXURY Perfume Logo" class="logo-center-img">
+            </a>
+        </div>
+
+        <!-- BÊN PHẢI: TÌM KIẾM & TÀI KHOẢN -->
+        <div class="header-right-tools">
+            <div class="thanh-tim-kiem-header">
+                <div class="search-input-wrapper">
+                    <span class="search-input-icon">🔍</span>
+                    <input type="text" id="header-search-input" class="search-input-header" placeholder="Tìm kiếm nước hoa...">
+                </div>
+                <div id="header-search-dropdown" class="header-search-dropdown"></div>
+            </div>
+
+            <div class="tai-khoan">
+                <!-- Tải tự động qua ung-dung.js theo vai trò người dùng -->
+            </div>
+        </div>
+
+    </header>
+
+    <!-- PHẦN QUẢN LÝ ĐƠN HÀNG (DÀNH CHO USER - READ ONLY) -->
+    <main class="khu-vuc-don-hang">
+
+        <!-- TIÊU ĐỀ -->
+        <div class="tieu-de-don-hang">
+            <p class="chu-nho">LỊCH SỬ GIAO DỊCH VIP</p>
+            <h1>Đơn Đặt Hàng Của Bạn</h1>
+            <p class="mo-ta-don-hang">
+                Theo dõi hành trình vận chuyển, kiểm tra tình trạng đóng gói nguyên seal và thời gian giao nhận dự kiến của đơn hàng.
+            </p>
+        </div>
+
+        <!-- 4 Ô THỐNG KÊ VIP -->
+        <div class="thong-ke-don-hang">
+            <div class="o-thong-ke">
+                <p>Tổng đơn hàng</p>
+                <strong id="user-total-orders">0</strong>
+            </div>
+
+            <div class="o-thong-ke">
+                <p>Chờ xác nhận</p>
+                <strong id="user-pending-orders">0</strong>
+            </div>
+
+            <div class="o-thong-ke">
+                <p>Đang giao hỏa tốc</p>
+                <strong id="user-shipping-orders">0</strong>
+            </div>
+
+            <div class="o-thong-ke">
+                <p>Đã nhận thành công</p>
+                <strong id="user-completed-orders">0</strong>
+            </div>
+        </div>
+
+        <!-- BỘ LỌC TRẠNG THÁI -->
+        <div class="bo-loc-don-hang">
+            <button class="bo-loc active" data-status="tat-ca">Tất cả</button>
+            <button class="bo-loc" data-status="cho-xac-nhan">Chờ xác nhận</button>
+            <button class="bo-loc" data-status="dang-giao">Đang giao</button>
+            <button class="bo-loc" data-status="hoan-thanh">Hoàn thành</button>
+            <button class="bo-loc" data-status="da-huy">Đã hủy</button>
+        </div>
+
+        <!-- DANH SÁCH ĐƠN HÀNG TẢI ĐỘNG TỪ LOCALSTORAGE -->
+        <div id="danh-sach-don-hang-container">
+            <!-- Tự động render qua ung-dung.js (Chặn xem nếu chưa đăng nhập) -->
+        </div>
+
+    </main>
+
+    <!-- MODAL CHI TIẾT ĐƠN HÀNG USER -->
+    <div id="modal-chi-tiet-don-hang-box" class="modal-don-hang-overlay" onclick="dongModalDonHangUserNgoai(event)">
+        <div class="modal-don-hang-box" onclick="event.stopPropagation()">
+            
+            <div class="modal-don-hang-header">
+                <h3 id="user-modal-order-title">Chi Tiết Đơn Hàng</h3>
+                <button class="modal-don-hang-dong" onclick="dongModalChiTietDonHangUser()" title="Đóng">✕</button>
+            </div>
+
+            <div class="modal-don-hang-body">
+                
+                <!-- HÀNH TRÌNH ĐƠN HÀNG (TIMELINE) -->
+                <div id="user-modal-tracking" class="order-tracking-timeline">
+                    <!-- Render timeline qua JS -->
+                </div>
+
+                <!-- 2 HỘP THÔNG TIN GIAO NHẬN & THANH TOÁN -->
+                <div class="modal-order-grid-info">
+                    
+                    <div class="modal-info-card">
+                        <h4>Thông Tin Người Nhận</h4>
+                        <div class="modal-info-card-row">
+                            <span>Người nhận:</span>
+                            <strong id="user-modal-cust-name" style="color: #0f172a;"></strong>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Số điện thoại:</span>
+                            <span id="user-modal-cust-phone"></span>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Địa chỉ:</span>
+                            <span id="user-modal-cust-address" style="text-align: right; max-width: 60%;"></span>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Ghi chú:</span>
+                            <span id="user-modal-cust-note" style="font-style: italic; color: #be185d;"></span>
+                        </div>
+                    </div>
+
+                    <div class="modal-info-card">
+                        <h4>Chi Tiết Giao Dịch</h4>
+                        <div class="modal-info-card-row">
+                            <span>Mã đơn:</span>
+                            <strong id="user-modal-order-code" style="color: #be185d;"></strong>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Thời gian đặt:</span>
+                            <span id="user-modal-order-date"></span>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Trạng thái:</span>
+                            <span id="user-modal-order-status-badge"></span>
+                        </div>
+                        <div class="modal-info-card-row">
+                            <span>Thanh toán:</span>
+                            <span id="user-modal-order-payment"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DANH SÁCH SẢN PHẨM -->
+                <div class="modal-order-items-box">
+                    <h4>Danh Sách Nước Hoa Đặt Mua</h4>
+                    <div id="user-modal-order-items">
+                        <!-- Render bằng JS -->
+                    </div>
+
+                    <!-- TỔNG KẾT TIỀN -->
+                    <div class="modal-order-pricing">
+                        <div class="modal-pricing-row">
+                            <span>Tạm tính tiền hàng:</span>
+                            <span id="user-modal-subtotal"></span>
+                        </div>
+                        <div class="modal-pricing-row">
+                            <span>Phí vận chuyển:</span>
+                            <span style="color: #10b981; font-weight: bold;">Miễn phí (Freeship)</span>
+                        </div>
+                        <div class="modal-pricing-row total">
+                            <strong>Tổng tiền thanh toán:</strong>
+                            <strong id="user-modal-total"></strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-don-hang-footer" id="user-modal-footer">
+                <button class="modal-btn-dong" onclick="dongModalChiTietDonHangUser()">Đóng</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/admin-config.js?v=3.0"></script>
+    <script src="js/du-lieu.js?v=3.0"></script>
+    <script src="js/api.js?v=3.0"></script>
+    <script src="js/ung-dung.js?v=3.0"></script>
+
+</body>
+
+</html>
