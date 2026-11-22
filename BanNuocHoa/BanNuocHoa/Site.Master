@@ -1,0 +1,760 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="BanNuocHoa.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXURY PERFUME - Nước Hoa Hoàng Gia</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS Giao diện Haute Parfumerie từ bản cũ -->
+    <link href="Content/giao-dien.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-noir: #111111;
+            --primary-charcoal: #1e1e1e;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --bg-page: #fafafa;
+            --card-border: #e4e4e7;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #fafafa;
+            background-image: none;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .dau-trang {
+            height: 84px;
+            padding: 0 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .thanh-dieu-huong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .thanh-dieu-huong a {
+            color: #8e8e93 !important;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            border-bottom: 2px solid transparent !important;
+            transition: color 0.2s ease, border-color 0.2s ease;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+        .thanh-dieu-huong a:hover {
+            color: #000000 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+        .thanh-dieu-huong a.active {
+            color: #000000 !important;
+            font-weight: 700 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: 2px solid #000000 !important;
+        }
+        .header-brand-logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #111111;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
+        }
+        .header-brand-logo:hover {
+            opacity: 0.75;
+            color: #111111;
+        }
+        .btn-luxury {
+            background: #111111 !important;
+            color: #ffffff !important;
+            border: 1px solid #111111;
+            padding: 9px 22px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            font-size: 13px;
+            letter-spacing: 0.4px;
+        }
+        .btn-luxury:hover {
+            background: #27272a !important;
+            border-color: #27272a;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            color: #ffffff !important;
+        }
+        .btn-luxury-outline {
+            background: #ffffff;
+            color: #18181b !important;
+            border: 1px solid #d4d4d8;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            letter-spacing: 0.3px;
+        }
+        .btn-luxury-outline:hover {
+            background: #f4f4f5;
+            border-color: #18181b;
+            color: #000000 !important;
+        }
+        .grid-luxury {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            background: #ffffff;
+            margin-top: 25px;
+            border: 1px solid #e4e4e7;
+        }
+        .grid-luxury th {
+            background: #18181b;
+            color: #fafafa;
+            padding: 15px 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            border: none;
+            text-align: center;
+        }
+        .grid-luxury td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #f0f0f2;
+            text-align: center;
+            font-size: 14px;
+            color: #27272a;
+            background: #ffffff;
+            vertical-align: middle;
+        }
+        .grid-luxury tr:hover td {
+            background-color: #fafafa;
+            transition: background-color 0.15s ease;
+        }
+        .txt-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 14px;
+            border: 1px solid #d4d4d8;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+        .txt-input:focus {
+            border-color: #18181b;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+        }
+        .lbl-error { color: #dc2626; font-weight: 600; font-size: 13px; }
+        .lbl-success { color: #16a34a; font-weight: 600; font-size: 13px; }
+        .footer-luxury {
+            padding: 55px 20px 25px 20px;
+            color: #71717a;
+            font-size: 13.5px;
+            margin-top: 60px;
+            border-top: 1px solid #eaeaea;
+            background: #ffffff;
+        }
+        .footer-content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #f0f0f2;
+            text-align: left;
+        }
+        .footer-col-title {
+            color: #111111;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #52525b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .footer-info-item i {
+            color: #18181b;
+            font-size: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .footer-social-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .footer-social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f4f4f5;
+            border: 1px solid #e4e4e7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #18181b;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .footer-social-btn:hover {
+            background: #18181b;
+            color: #ffffff;
+            border-color: #18181b;
+            transform: translateY(-2px);
+        }
+        .footer-links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links-list li {
+            margin-bottom: 10px;
+        }
+        .footer-links-list a {
+            color: #71717a;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+        .footer-links-list a:hover {
+            color: #111111;
+        }
+        .footer-bottom-bar {
+            max-width: 1200px;
+            margin: 22px auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #a1a1aa;
+        }
+
+        /* FLOATING CART STYLES - HAUTE LUXURY NOIR & WHITE */
+        .btn-cart-header {
+            background: transparent;
+            border: 1px solid #e4e4e7;
+            color: #18181b;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-cart-header:hover {
+            background: #18181b;
+            color: #ffffff;
+            border-color: #18181b;
+        }
+        .btn-cart-header:hover .cart-badge-num {
+            background: #ffffff;
+            color: #18181b;
+        }
+        .cart-badge-num {
+            background: #18181b;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            padding: 0 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            transition: all 0.2s ease;
+        }
+        .floating-cart-bubble {
+            position: fixed;
+            right: 24px;
+            bottom: 28px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #111111;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 998;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .floating-cart-bubble:hover {
+            background: #27272a;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .floating-cart-bubble .cart-badge-num {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 11px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CART DRAWER OVERLAY */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 9998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .cart-drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* CART DRAWER PANEL */
+        .cart-drawer-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 440px;
+            max-width: 90vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 9999;
+            box-shadow: -8px 0 35px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cart-drawer-panel.active {
+            transform: translateX(0);
+        }
+        .cart-drawer-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-drawer-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #111111;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-badge-count-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #71717a;
+        }
+        .cart-drawer-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #71717a;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        .cart-drawer-close:hover {
+            color: #111111;
+            background: #f4f4f5;
+        }
+        .cart-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+        }
+        .cart-drawer-footer {
+            padding: 20px 24px;
+            border-top: 1px solid #f0f0f2;
+            background: #fafafa;
+        }
+        .cart-subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* CART ITEM CARD */
+        .cart-item-card {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f4f4f5;
+            align-items: center;
+        }
+        .cart-item-card:last-child {
+            border-bottom: none;
+        }
+        .cart-item-thumb {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e4e4e7;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-brand {
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #a1a1aa;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .cart-item-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #18181b;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+        .cart-item-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .cart-item-name a:hover {
+            text-decoration: underline;
+        }
+        .cart-item-price {
+            font-size: 13px;
+            color: #71717a;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cart-qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #d4d4d8;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .cart-qty-ctrl button {
+            background: #f4f4f5;
+            border: none;
+            width: 26px;
+            height: 26px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #18181b;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+        }
+        .cart-qty-ctrl button:hover {
+            background: #e4e4e7;
+        }
+        .cart-qty-ctrl input {
+            width: 34px;
+            height: 26px;
+            border: none;
+            border-left: 1px solid #e4e4e7;
+            border-right: 1px solid #e4e4e7;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #18181b;
+            outline: none;
+        }
+        .cart-item-remove-btn {
+            background: transparent;
+            border: none;
+            color: #a1a1aa;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            margin-left: auto;
+            transition: color 0.15s ease;
+        }
+        .cart-item-remove-btn:hover {
+            color: #dc2626;
+        }
+
+        /* CART TOAST */
+        .cart-toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #ffffff;
+            border: 1px solid #18181b;
+            border-radius: 8px;
+            padding: 12px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cart-toast-notify.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <% 
+            string curFile = System.IO.Path.GetFileName(Request.PhysicalPath).ToLower();
+        %>
+        <!-- HEADER SANG TRỌNG TỐI GIẢN (KHÔNG LOGO HOÀNG GIA) -->
+        <header class="dau-trang">
+            <!-- BÊN TRÁI: LOGO CHỮ HAUTE PARFUMERIE VÀ MENU ĐIỀU HƯỚNG TỐI GIẢN -->
+            <div class="header-left-nav" style="display: flex; align-items: center; gap: 32px;">
+                <a href="Default.aspx" class="header-brand-logo">
+                    HAUTE PARFUMERIE
+                </a>
+                <nav class="thanh-dieu-huong">
+                    <a href="Default.aspx" class="<%= (curFile == "default.aspx" || curFile == "") ? "active" : "" %>">Trang Chủ</a>
+                    <a href="SanPham.aspx" class="<%= (curFile == "sanpham.aspx" || curFile == "chitietsanpham.aspx") ? "active" : "" %>">Sản Phẩm</a>
+                    
+                    <% if (Session["VaiTro"] != null && Session["VaiTro"].ToString() == "Khách hàng") { %>
+                        <a href="DonHangCuaToi.aspx" class="<%= (curFile == "donhangcuatoi.aspx" || curFile == "chitietdonhang.aspx") ? "active" : "" %>">Đơn Hàng Của Tôi</a>
+                    <% } %>
+
+                    <% if (Session["VaiTro"] != null && Session["VaiTro"].ToString() == "Admin") { %>
+                        <a href="Admin_SanPham.aspx" class="<%= (curFile == "admin_sanpham.aspx" || curFile == "admin_themsanpham.aspx" || curFile == "admin_suasanpham.aspx") ? "active" : "" %>">QL Sản Phẩm</a>
+                        <a href="Admin_DonHang.aspx" class="<%= (curFile == "admin_donhang.aspx") ? "active" : "" %>">QL Đơn Hàng</a>
+                        <a href="Admin_ThongKe.aspx" class="<%= (curFile == "admin_thongke.aspx") ? "active" : "" %>">Thống Kê</a>
+                    <% } %>
+                </nav>
+            </div>
+
+            <!-- BÊN PHẢI: TÀI KHOẢN & ĐĂNG XUẤT -->
+            <div class="header-right-tools" style="display: flex; align-items: center; gap: 12px;">
+                <!-- NÚT GIỎ HÀNG TRÊN THANH ĐIỀU HƯỚNG -->
+                <button type="button" class="btn-cart-header" onclick="toggleCartDrawer()" title="Xem giỏ hàng">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-badge-num" style="display: none;">0</span>
+                </button>
+
+                <% if (Session["TenDangNhap"] == null) { %>
+                    <a href="DangNhap.aspx" class="btn-luxury" style="padding: 7px 18px; font-size: 12.5px;">Đăng Nhập</a>
+                    <a href="DangKy.aspx" class="btn-luxury-outline" style="padding: 6px 16px; font-size: 12.5px;">Đăng Ký</a>
+                <% } else { %>
+                    <span style="font-size: 13px; font-weight: 500; color: #71717a;">
+                        Xin chào, <b style="color: #111111;"><%= Session["TenDangNhap"] %></b> (<%= Session["VaiTro"] %>)
+                    </span>
+                    <a href="DangXuat.aspx" class="btn-luxury-outline" style="padding: 5px 12px; font-size: 12px;">Đăng Xuất</a>
+                <% } %>
+            </div>
+        </header>
+
+        <!-- KHU VỰC NỘI DUNG CHÍNH -->
+        <main class="noi-dung" style="max-width: 1200px; margin: 35px auto; padding: 0 20px; min-height: 550px;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <!-- FOOTER SANG TRỌNG NOIR & WHITE VỚI BOOTSTRAP ICONS -->
+        <footer class="footer-luxury">
+            <div class="footer-content-wrap">
+                <!-- CỘT 1: THƯƠNG HIỆU & GIỚI THIỆU -->
+                <div>
+                    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 800; color: #111111; letter-spacing: 1.5px; margin-bottom: 12px;">
+                        HAUTE PARFUMERIE
+                    </div>
+                    <p style="font-size: 13px; line-height: 1.7; color: #71717a; margin-bottom: 18px; max-width: 420px;">
+                        Hệ thống phân phối nước hoa Niche & Designer chính hãng thượng lưu. Nơi quy tụ những tuyệt tác mùi hương độc bản từ Paris, Milano và New York.
+                    </p>
+                    <div class="footer-social-row">
+                        <a href="https://facebook.com" target="_blank" class="footer-social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="footer-social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank" class="footer-social-btn" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="footer-social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- CỘT 2: THÔNG TIN LIÊN HỆ (BOOTSTRAP ICONS THEO MẪU) -->
+                <div>
+                    <div class="footer-col-title">THÔNG TIN LIÊN HỆ</div>
+                    <div class="footer-info-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Showroom: 123 Phố Trâu Quỳ, Gia Lâm, TP. Hà Nội</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <i class="bi bi-telephone"></i>
+                        <span>Hotline CSKH: 1900 6868 - 0988 888 999</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <i class="bi bi-envelope"></i>
+                        <span>Email: cskh@haute-parfumerie.vn</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <i class="bi bi-clock"></i>
+                        <span>Mở cửa: 09:00 - 21:30 (Tất cả các ngày trong tuần)</span>
+                    </div>
+                </div>
+
+                <!-- CỘT 3: DỊCH VỤ & CHÍNH SÁCH -->
+                <div>
+                    <div class="footer-col-title">DỊCH VỤ KHÁCH HÀNG</div>
+                    <ul class="footer-links-list">
+                        <li><a href="Default.aspx">Trang chủ giới thiệu</a></li>
+                        <li><a href="SanPham.aspx">Bộ sưu tập nước hoa 2026</a></li>
+                        <li><a href="DonHangCuaToi.aspx">Tra cứu lịch sử đơn hàng</a></li>
+                        <li><a href="Default.aspx">Chính sách đổi trả & bảo hành</a></li>
+                        <li><a href="Default.aspx">Cam kết 100% Authentic Niche</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHÂN BẢN QUYỀN -->
+            <div class="footer-bottom-bar">
+                <span>© 2026 HAUTE PARFUMERIE - All rights reserved. ASP.NET Web Forms System.</span>
+                <span>Thiết kế Haute Parfumerie Minimalist & Noir</span>
+            </div>
+        </footer>
+
+        <!-- NÚT GIỎ HÀNG DẠNG NỔI GÓC DƯỚI PHẢI MÀN HÌNH -->
+        <button type="button" class="floating-cart-bubble" onclick="toggleCartDrawer()" title="Mở giỏ hàng">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge-num" style="display: none;">0</span>
+        </button>
+
+        <!-- OVERLAY MỜ HẬU CẢNH -->
+        <div id="cartOverlay" class="cart-drawer-overlay" onclick="toggleCartDrawer(false)"></div>
+
+        <!-- PANEL GIỎ HÀNG DẠNG NỔI TRƯỢT TỪ BÊN PHẢI -->
+        <aside id="cartDrawer" class="cart-drawer-panel">
+            <div class="cart-drawer-header">
+                <div class="cart-drawer-title">
+                    <span>GIỎ HÀNG CỦA BẠN</span>
+                    <span class="cart-badge-num">0</span>
+                </div>
+                <button type="button" class="cart-drawer-close" onclick="toggleCartDrawer(false)" title="Đóng giỏ hàng">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="cart-drawer-body">
+                <!-- Nội dung danh sách sản phẩm render động qua cart.js -->
+            </div>
+
+            <div class="cart-drawer-footer">
+                <div class="cart-subtotal-row">
+                    <span style="font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; color: #52525b;">Tạm tính:</span>
+                    <span id="cartSubtotalText" style="font-size: 18px; font-weight: 800; color: #18181b;">0 đ</span>
+                </div>
+                <p style="font-size: 11.5px; color: #a1a1aa; margin: 6px 0 16px 0;">Miễn phí vận chuyển hỏa tốc toàn quốc cho mọi đơn hàng.</p>
+                <button type="button" id="btnProceedCheckout" class="btn-luxury" style="width: 100%; padding: 13px 0; font-size: 13.5px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;" onclick="proceedToCheckout()">
+                    TIẾN HÀNH THANH TOÁN
+                </button>
+                <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <button type="button" class="btn-clear-cart" onclick="clearCart()" style="background: none; border: none; font-size: 12px; color: #a1a1aa; cursor: pointer; text-decoration: underline;">
+                        Xóa tất cả
+                    </button>
+                    <a href="SanPham.aspx" onclick="toggleCartDrawer(false)" style="font-size: 12px; color: #18181b; font-weight: 600; text-decoration: none;">
+                        Tiếp tục chọn mùi hương &rarr;
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- TOAST THÔNG BÁO THÊM / CẬP NHẬT GIỎ HÀNG -->
+        <div id="cartToast" class="cart-toast-notify">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="bi bi-check-circle-fill" style="color: #16a34a; font-size: 18px;"></i>
+                <div id="cartToastMsg" style="font-size: 13px; color: #18181b;">Đã thêm vào giỏ hàng</div>
+            </div>
+        </div>
+    </form>
+
+    <!-- HAUTE PARFUMERIE JAVASCRIPT LIBRARIES -->
+    <script src="Scripts/cart.js"></script>
+</body>
+</html>

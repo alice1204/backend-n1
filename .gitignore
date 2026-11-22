@@ -1,4 +1,48 @@
-﻿node_modules/
-.env
-.DS_Store
+## =======================================================================
+## Visual Studio & .NET Framework / ASP.NET GitIgnore
+## =======================================================================
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache & temporary files
+.vs/
+.vscode/
+Generated\ Files/
+_ReSharper*/
+
+# NuGet Packages
+*.nupkg
+packages/
+!packages/repositories.config
+
+# Temporary & Test files
+*.tmp
+*.temp
 *.log
+~$*
+
+# Database transaction log (can be recreated automatically)
+*.ldf
+
+# Keep database .mdf so teammates can run the project immediately
+!*.mdf
